@@ -7,13 +7,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.ariketa9.datuak.datuak
 import com.example.ariketa9.model.Postrea
 import com.example.ariketa9.ui.theme.Ariketa9Theme
@@ -36,7 +44,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Ariketa9Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    topBar = {
+                        Row( modifier = Modifier.fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.onBackground),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            modifier = Modifier.padding(15.dp),
+                            text = "Postreak",
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    }},
+                    modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PostreakAPP(
                         postreak = datuak.postreak,
                         modifier = Modifier.padding(innerPadding)
@@ -50,10 +71,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun PostreakAPP(postreak: List<Postrea>, modifier: Modifier = Modifier) {
     var klik:Int by rememberSaveable() { mutableStateOf(0) }
-    val prezioa: Int by rememberSaveable() {mutableStateOf(0) }
+    var prezioa: Int by rememberSaveable() {mutableStateOf(0) }
     var postre:Postrea = lortuPostrea (postreak, klik)
-    Goiburukoa ()
-    Body (onClick = {klik++}, postreIrudi = postre.irudia)
+    Body (onClick = {
+        klik++
+        prezioa = prezioa + postre.prezioa
+    }, postreIrudi = postre.irudia, prezioa = prezioa, klik = klik)
 }
 
 fun lortuPostrea (postreak: List<Postrea>, klik:Int): Postrea{
@@ -65,38 +88,50 @@ fun lortuPostrea (postreak: List<Postrea>, klik:Int): Postrea{
         }
     return postreak[0]
 }
-@Composable
-fun Goiburukoa (){
 
-}
 @Composable
-fun Body(modifier: Modifier= Modifier, onClick: () -> Unit, postreIrudi:Int){
-    Box (
-        contentAlignment = Alignment.Center
+fun Body(modifier: Modifier= Modifier, onClick: () -> Unit, postreIrudi:Int, prezioa:Int, klik:Int){
+    Box ( modifier = Modifier.fillMaxSize()
     ){
         Image(
             painter = painterResource(R.drawable.bakery_back),
             contentDescription = null,
             contentScale = ContentScale.Crop,
+
         )
-        Column() {
-            IconButton(
-                onClick = onClick
-            ) {
-                Icon(
-                    painter = painterResource(postreIrudi),
-                    contentDescription = null,
-                    tint = LocalContentColor.current
-                )
-            }
-            Oina ()
-        }
+        Image(
+            modifier = Modifier.clickable(onClick = onClick)
+                .size(250.dp)
+                .align(Alignment.Center),
+            painter = painterResource(postreIrudi),
+            contentDescription = null,
+            alignment = Alignment.Center
+
+        )
+        Oina (modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth(),prezioa=prezioa, klik = klik)
+
     }
 
 }
 
 @Composable
-fun Oina(){
+fun Oina(modifier: Modifier=Modifier,prezioa:Int, klik:Int){
+    Column(modifier = modifier.background(MaterialTheme.colorScheme.onBackground)) {
+        Text(
+            text = "Erosketa kopurua: $klik",
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onPrimary
+        )
+        Text(
+            text = "Irabazitako dirua: $prezioa",
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.onPrimary
+
+        )
+
+    }
 
 }
 
