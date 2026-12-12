@@ -1,11 +1,17 @@
 package com.example.ariketa9
 
+import android.R.attr.onClick
 import android.os.Bundle
+import android.text.TextUtils.lastIndexOf
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,7 +19,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.ariketa9.datuak.datuak
 import com.example.ariketa9.model.Postrea
@@ -40,18 +49,44 @@ class MainActivity : ComponentActivity() {
 fun PostreakAPP(postreak: List<Postrea>, modifier: Modifier = Modifier) {
     var klik:Int by rememberSaveable() { mutableStateOf(0) }
     val prezioa: Int by rememberSaveable() {mutableStateOf(0) }
-
+    var postre:Postrea = lortuPostrea (postreak, klik)
     Goiburukoa ()
-    Body ()
+    Body (onClick = {klik++}, postreIrudi = postre.irudia)
     Oina()
 }
 
+fun lortuPostrea (postreak: List<Postrea>, klik:Int): Postrea{
+    if (klik<postreak[postreak.lastIndex].produkzioareHasiera)
+        for ((index,postre) in postreak.withIndex()){
+            if (postreak[index+1].produkzioareHasiera>klik){
+                return postre
+            }
+        }
+    return Postrea(0,0,0)
+}
 @Composable
 fun Goiburukoa (){
 
 }
-
-fun Body(){
+@Composable
+fun Body(modifier: Modifier= Modifier, onClick: () -> Unit, postreIrudi:Int){
+    Box (
+        contentAlignment = Alignment.Center
+    ){
+        Image(
+            painter = painterResource(R.drawable.bakery_back),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+        )
+        IconButton(
+            onClick = onClick
+        ) {
+            Icon(
+                painter = painterResource(postreIrudi),
+                contentDescription = null
+            )
+        }
+    }
 
 }
 
