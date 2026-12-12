@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +63,7 @@ fun lortuPostrea (postreak: List<Postrea>, klik:Int): Postrea{
                 return postre
             }
         }
-    return Postrea(0,0,0)
+    return postreak[0]
 }
 @Composable
 fun Goiburukoa (){
@@ -83,7 +84,8 @@ fun Body(modifier: Modifier= Modifier, onClick: () -> Unit, postreIrudi:Int){
         ) {
             Icon(
                 painter = painterResource(postreIrudi),
-                contentDescription = null
+                contentDescription = null,
+                tint = LocalContentColor.current
             )
         }
     }
