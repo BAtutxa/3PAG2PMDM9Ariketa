@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -53,7 +54,6 @@ fun PostreakAPP(postreak: List<Postrea>, modifier: Modifier = Modifier) {
     var postre:Postrea = lortuPostrea (postreak, klik)
     Goiburukoa ()
     Body (onClick = {klik++}, postreIrudi = postre.irudia)
-    Oina()
 }
 
 fun lortuPostrea (postreak: List<Postrea>, klik:Int): Postrea{
@@ -79,14 +79,17 @@ fun Body(modifier: Modifier= Modifier, onClick: () -> Unit, postreIrudi:Int){
             contentDescription = null,
             contentScale = ContentScale.Crop,
         )
-        IconButton(
-            onClick = onClick
-        ) {
-            Icon(
-                painter = painterResource(postreIrudi),
-                contentDescription = null,
-                tint = LocalContentColor.current
-            )
+        Column() {
+            IconButton(
+                onClick = onClick
+            ) {
+                Icon(
+                    painter = painterResource(postreIrudi),
+                    contentDescription = null,
+                    tint = LocalContentColor.current
+                )
+            }
+            Oina ()
         }
     }
 
